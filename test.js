@@ -2125,6 +2125,43 @@ section('"Nothing" actions and tier boundaries (review fixes)');
     'a reading exactly on a boundary gets the same tier from badge, header and recommendation');
 }
 
+section('Element name conflict (#66)');
+{
+  // Load the file again into a fresh context where customElements may already
+  // hold "air-quality-card", the way a browser would see it.
+  const vm = require('vm');
+  const src = require('fs').readFileSync(require('path').join(__dirname, 'air-quality-card.js'), 'utf8');
+  const load = (preset) => {
+    const defined = { ...preset };
+    const errors = [];
+    const ctx = {
+      HTMLElement: MockHTMLElement,
+      customElements: {
+        define(name, cls) { if (defined[name]) throw new Error('already defined'); defined[name] = cls; },
+        get(name) { return defined[name]; }
+      },
+      window: { customCards: [] },
+      document: global.document,
+      console: { info() {}, warn() {}, error(msg) { errors.push(msg); } }
+    };
+    vm.runInNewContext(src, ctx);
+    return { defined, errors, picker: ctx.window.customCards };
+  };
+
+  const clean = load({});
+  assert(clean.defined['air-quality-card'] && clean.errors.length === 0 && clean.picker.length === 1, 'registers the element and the picker entry when the name is free');
+
+  class OtherCard {}
+  let threw = false, other;
+  try { other = load({ 'air-quality-card': OtherCard }); } catch (e) { threw = true; }
+  assert(!threw, 'a card already holding the name does not make loading throw');
+  assert(other.defined['air-quality-card'] === OtherCard && other.picker.length === 0, 'stands down: no redefinition, no picker entry for the other card\'s element');
+  assert(other.errors.length === 1 && /wilsto\/air-quality-card/.test(other.errors[0]) && /Resources/.test(other.errors[0]), 'console error names the conflict and how to fix it');
+
+  const twice = load({ 'air-quality-card': clean.defined['air-quality-card'] });
+  assert(twice.errors.length === 0 && twice.picker.length === 0, 'loading the file twice is silent and does not duplicate the picker entry');
+}
+
 // ============================================================
 // SUMMARY
 // ============================================================

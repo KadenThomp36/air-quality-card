@@ -1,5 +1,5 @@
 /**
- * Air Quality Card v2.14.0
+ * Air Quality Card v2.14.1
  * A custom Home Assistant card for air quality visualization
  * Default thresholds anchor to WHO 2021 Air Quality Guidelines, US EPA/OSHA
  * limits and EU air-quality directives where such guidance exists; the
@@ -8,7 +8,7 @@
  * https://github.com/KadenThomp36/air-quality-card
  */
 
-const CARD_VERSION = '2.14.0';
+const CARD_VERSION = '2.14.1';
 
 // Shared color palettes for the 5-tier color scale used across metrics.
 const SCALE_AIRQUALITY = ['#4caf50', '#8bc34a', '#ffc107', '#ff9800', '#f44336']; // green → red
@@ -3244,24 +3244,43 @@ class AirQualityCard extends HTMLElement {
   }
 }
 
-// Register the card
-customElements.define('air-quality-card', AirQualityCard);
+// Register the card. Other cards on GitHub (one of them also in the HACS
+// store) register the same element name, and the browser accepts a name only
+// once: define() would throw and the card would vanish without explanation.
+// If the name is already taken, say who holds it and stand down instead.
+AirQualityCard.SOURCE = 'KadenThomp36/air-quality-card';
+const existingCard = customElements.get('air-quality-card');
+if (!existingCard) {
+  customElements.define('air-quality-card', AirQualityCard);
+  registerCardPicker();
+} else if (existingCard.SOURCE !== AirQualityCard.SOURCE) {
+  console.error(
+    `Air Quality Card v${CARD_VERSION} (${AirQualityCard.SOURCE}) not loaded: ` +
+    'another card already registered "custom:air-quality-card" (likely wilsto/air-quality-card). ' +
+    'Remove one of the two from HACS and from Settings → Dashboards → Resources. ' +
+    `See https://github.com/${AirQualityCard.SOURCE}#known-conflicts`
+  );
+}
+// (A matching SOURCE means this file was loaded twice, e.g. a duplicate
+// dashboard resource; the first copy already registered everything.)
 
-window.customCards = window.customCards || [];
-window.customCards.push({
-  type: 'air-quality-card',
-  name: 'Air Quality Card',
-  description: 'A custom card for air quality monitoring with WHO-based thresholds and gradient graphs',
-  preview: true,
-  documentationURL: 'https://github.com/KadenThomp36/air-quality-card',
-  // Card picker suggestions (HA 2026.6+): offered for air-quality sensors,
-  // pre-filled with the rest of that device's sensors.
-  getEntitySuggestion(hass, entityId) {
-    const metric = DEVICE_CLASS_METRIC[hass?.states?.[entityId]?.attributes?.device_class];
-    if (!SUGGEST_FOR.includes(metric)) return null;
-    return { config: configForDevice(hass, entityId) };
-  }
-});
+function registerCardPicker() {
+  window.customCards = window.customCards || [];
+  window.customCards.push({
+    type: 'air-quality-card',
+    name: 'Air Quality Card',
+    description: 'A custom card for air quality monitoring with WHO-based thresholds and gradient graphs',
+    preview: true,
+    documentationURL: 'https://github.com/KadenThomp36/air-quality-card',
+    // Card picker suggestions (HA 2026.6+): offered for air-quality sensors,
+    // pre-filled with the rest of that device's sensors.
+    getEntitySuggestion(hass, entityId) {
+      const metric = DEVICE_CLASS_METRIC[hass?.states?.[entityId]?.attributes?.device_class];
+      if (!SUGGEST_FOR.includes(metric)) return null;
+      return { config: configForDevice(hass, entityId) };
+    }
+  });
+}
 
 console.info(
   `%c AIR-QUALITY-CARD %c v${CARD_VERSION} `,

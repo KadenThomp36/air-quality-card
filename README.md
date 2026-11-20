@@ -62,6 +62,7 @@
 ## Contents
 
 - [Installation](#installation)
+  - [Known conflicts](#known-conflicts)
 - [Quick start](#quick-start)
 - [Configuration](#configuration)
 - [Guides](#guides)
@@ -83,6 +84,15 @@ Or open HACS, search for **Air Quality Card**, install it, and refresh your brow
 1. Download `air-quality-card.js` from the [latest release](https://github.com/KadenThomp36/air-quality-card/releases/latest).
 2. Copy it to `/config/www/air-quality-card/air-quality-card.js`.
 3. In Home Assistant, go to **Settings → Dashboards → ⋮ → Resources** and add `/local/air-quality-card/air-quality-card.js` as a **JavaScript module**.
+
+### Known conflicts
+
+[wilsto/air-quality-card](https://github.com/wilsto/air-quality-card) (shown in HACS as "Air Monitor Card") is a different card with the same repository name, so the two can't be installed side by side:
+
+- **HACS** installs both into `www/community/air-quality-card/`. If the other card is installed, HACS reports that the directory belongs to it and won't install this one.
+- **Dashboards**: both cards register `custom:air-quality-card`, and a browser accepts a card name only once. Whichever loads first wins. If it's the other card, this one logs a console error that names the conflict and doesn't load.
+
+To switch to this card, remove the other one in HACS, check that its entry is gone from **Settings → Dashboards → ⋮ → Resources**, then install this one and refresh your browser.
 
 ## Quick start
 
