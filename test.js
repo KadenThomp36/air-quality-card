@@ -1903,6 +1903,31 @@ section('Unavailable sensors read as null, never 0');
   assert(dead._getOverallStatus().status === 'Unavailable', 'all sensors unavailable → header says so instead of Excellent');
 }
 
+section('No readings, no "All Good" banner (#70)');
+{
+  const states = { 'sensor.aq': 'unavailable', 'sensor.pm25': 'unavailable', 'sensor.pm10': 'unknown', 'sensor.o3': 'unavailable' };
+  const c = makeCard({ air_quality_entity: 'sensor.aq', pm25_entity: 'sensor.pm25', pm10_entity: 'sensor.pm10', o3_entity: 'sensor.o3' }, states);
+  assert(c._getRecommendationKey() === null, 'every sensor unavailable → no recommendation');
+  assert(c._getRecommendation() === null, 'and no translated recommendation either');
+  c._hass.states['sensor.pm25'].state = '4';
+  assert(c._getRecommendationKey() === 'all_good', 'one clean reading is enough for "All Good"');
+  c._hass.states['sensor.pm25'].state = '40';
+  assert(c._getRecommendationKey() === 'run_air_purifier', 'and a bad one still raises its recommendation');
+
+  const el = () => ({ style: {}, setAttribute() {}, textContent: '' });
+  const els = { 'rec-icon': el(), 'rec-title': el(), 'rec-subtitle': el(), recommendation: el() };
+  c.shadowRoot = { getElementById: (id) => els[id] || null };
+  c._hass.states['sensor.pm25'].state = '4';
+  c._updateRecommendation(c._getRecommendationKey());
+  assert(els.recommendation.style.display !== 'none' && els['rec-title'].textContent === 'All Good', 'banner shows "All Good" with a reading');
+  c._hass.states['sensor.pm25'].state = 'unavailable';
+  c._updateRecommendation(c._getRecommendationKey());
+  assert(els.recommendation.style.display === 'none', 'banner hides once the last reading goes unavailable');
+  c._hass.states['sensor.pm10'].state = '12';
+  c._updateRecommendation(c._getRecommendationKey());
+  assert(els.recommendation.style.display !== 'none' && els['rec-title'].textContent === 'All Good', 'and comes back with the next reading');
+}
+
 section('Life-safety beats air_quality_entity in the header');
 {
   const c = makeCard({ air_quality_entity: 'sensor.aq', co_entity: 'sensor.co' }, { 'sensor.aq': 'good', 'sensor.co': '150' });

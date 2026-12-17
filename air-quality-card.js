@@ -1915,6 +1915,10 @@ class AirQualityCard extends HTMLElement {
     const humidity = this._metricValue('humidity');
     const noise = this._metricValue('noise');
 
+    // Nothing to judge (#70): every reading the waterfall looks at is missing
+    // or unavailable, so "All Good" would vouch for air nobody measured.
+    if ([co, co2, pm25, pm10, hcho, tvoc, no2, o3, c3h8, o2, humidity, noise].every(value => value === null)) return null;
+
     // Life-safety first; never suppressed by the outdoor override.
     if (above(co, 'co', 3)) return 'co_danger';
     if (above(co, 'co', 2)) return 'co_warning';
@@ -2670,7 +2674,11 @@ class AirQualityCard extends HTMLElement {
     const recTitle = this.shadowRoot.getElementById('rec-title');
     const recSubtitle = this.shadowRoot.getElementById('rec-subtitle');
     const recContainer = this.shadowRoot.getElementById('recommendation');
-    if (!recIcon || !recKey) return;
+    if (!recIcon) return;
+    // Without a recommendation the banner goes away, and it comes back with
+    // the first reading.
+    recContainer.style.display = recKey ? '' : 'none';
+    if (!recKey) return;
 
     const T = (m) => this._metricThresholds(m);
     const v = (metric) => this._metricValue(metric);
