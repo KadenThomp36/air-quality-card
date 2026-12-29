@@ -1,5 +1,5 @@
 /**
- * Air Quality Card v2.14.1
+ * Air Quality Card v2.15.0
  * A custom Home Assistant card for air quality visualization
  * Default thresholds anchor to WHO 2021 Air Quality Guidelines, US EPA/OSHA
  * limits and EU air-quality directives where such guidance exists; the
@@ -8,7 +8,7 @@
  * https://github.com/KadenThomp36/air-quality-card
  */
 
-const CARD_VERSION = '2.14.1';
+const CARD_VERSION = '2.15.0';
 
 // Shared color palettes for the 5-tier color scale used across metrics.
 const SCALE_AIRQUALITY = ['#4caf50', '#8bc34a', '#ffc107', '#ff9800', '#f44336']; // green → red
@@ -247,7 +247,7 @@ const TRANSLATIONS = {
       ventilate_vocs: 'tVOC at {value} - ventilation needed',
       ventilate_vocs_unknown: 'VOC levels elevated',
       too_dry: 'Humidity at {value} - consider humidifier',
-      too_humid: 'Humidity at {value} - ventilate',
+      too_humid: 'Humidity at {value} - ventilate', too_humid_outdoor: 'Humidity at {value} - outdoor air holds more moisture, use a dehumidifier',
       consider_ventilating_co2: 'CO₂ at {value}',
       consider_ventilating_pm25: 'PM2.5 at {value}',
       consider_ventilating_generic: 'Slightly elevated levels',
@@ -297,7 +297,7 @@ const TRANSLATIONS = {
   es: {
     status: { excellent: 'Excelente', good: 'Bueno', moderate: 'Moderado', fair: 'Regular', poor: 'Malo', very_poor: 'Muy malo', extremely_poor: 'Extremadamente malo', dangerous: 'Peligroso', safe: 'Seguro', low: 'Bajo', high: 'Alto', elevated: 'Elevado', clean: 'Limpio', too_dry: 'Demasiado seco', dry: 'Seco', comfortable: 'Confortable', humid: 'Húmedo', too_humid: 'Demasiado húmedo', cold: 'Frío', cool: 'Fresco', warm: 'Cálido', hot: 'Caliente', normal: 'Normal', enriched: 'Enriquecido', slightly_low: 'Ligeramente baja', slightly_high: 'Ligeramente alta', quiet: 'Silencioso', loud: 'Ruidoso', very_loud: 'Muy ruidoso', unavailable: 'No disponible' },
     recommendation: { all_good: 'Todo bien', ventilate_now: 'Ventila ahora', run_air_purifier: 'Enciende el purificador', consider_air_purifier: 'Plantéate usar un purificador', open_window: 'Abre la ventana', air_purifier_ventilate: 'Purificador y ventilación', co_danger: 'Peligro por CO — evacúa la zona', co_warning: 'Alerta de CO — ventila ahora', co_elevated: 'CO elevado — ventila', consider_ventilating: 'Considera ventilar', keep_windows_closed: 'Mantén las ventanas cerradas', too_dry: 'Demasiado seco', too_humid: 'Demasiado húmedo', ventilate_formaldehyde: 'Ventila — formaldehído', ventilate_vocs: 'Ventila — COV elevados', propane_danger: 'Peligro de fuga de gas — evacúa', propane_warning: 'Alerta de fuga de gas — ventila ahora', o2_danger: 'Peligro de oxígeno bajo — abandona la zona', o2_warning: 'Alerta de oxígeno bajo — ventila ahora', ventilate_no2: 'Ventila — NO₂ elevado', ventilate_o3: 'Ventila — O₃ elevado', reduce_noise: 'Reduce el nivel de ruido' },
-    subtitle: { air_quality_healthy: 'La calidad del aire está dentro de límites saludables', co_danger: 'CO en {value} — niveles peligrosos detectados', co_danger_unknown: 'Niveles de CO peligrosos', co_warning: 'CO en {value} — abre todas las ventanas de inmediato', co_warning_unknown: 'Niveles de CO altos', co_elevated: 'CO en {value} — mejora la ventilación', co_elevated_unknown: 'Niveles de CO elevados', propane_danger: 'Propano en {value} — niveles explosivos, evacúa de inmediato', propane_danger_unknown: 'Niveles de propano peligrosos', propane_warning: 'Propano en {value} — posible fuga de gas, ventila ahora', propane_warning_unknown: 'Niveles de propano elevados', o2_danger: 'O₂ en {value} — niveles de oxígeno peligrosamente bajos', o2_danger_unknown: 'Niveles de oxígeno peligrosamente bajos', o2_warning: 'O₂ en {value} — mejora la ventilación', o2_warning_unknown: 'Niveles de oxígeno bajos', ventilate_no2: 'NO₂ en {value} - ventilación necesaria', ventilate_no2_unknown: 'Niveles de NO₂ elevados', ventilate_o3: 'O₃ en {value} - ventilación necesaria', ventilate_o3_unknown: 'Niveles de O₃ elevados', purifier_pm25: 'PM2.5 en {value} - filtra el aire', purifier_pm10: 'PM10 en {value} - filtra el aire', purifier_generic: 'Niveles elevados de partículas', consider_purifier_pm10: 'PM10 en {value}', open_window_co2: 'CO₂ en {value} - hace falta aire fresco', purifier_ventilate: 'CO₂: {co2}, PM2.5: {pm25}', ventilate_now_co2: 'CO₂ en {value} - puede afectar a la concentración', ventilate_formaldehyde: 'HCHO en {value} - ventilación necesaria', ventilate_formaldehyde_unknown: 'Niveles de formaldehído elevados', ventilate_vocs: 'tVOC en {value} - ventilación necesaria', ventilate_vocs_unknown: 'Niveles de COV elevados', too_dry: 'Humedad en {value} - plantéate usar un humidificador', too_humid: 'Humedad en {value} - ventila', consider_ventilating_co2: 'CO₂ en {value}', consider_ventilating_pm25: 'PM2.5 en {value}', consider_ventilating_generic: 'Niveles ligeramente elevados', keep_closed_outdoor_pm25_poor: 'PM2.5 exterior en {value} - mala calidad del aire exterior', keep_closed_outdoor_pm25: 'PM2.5 exterior en {value} - peor que en interior', keep_closed_outdoor_co2: 'CO₂ exterior en {value} - peor que en interior', keep_closed_generic: 'La calidad del aire exterior es peor que en interior', reduce_noise: 'Ruido en {value} - la exposición prolongada puede dañar la audición', reduce_noise_unknown: 'Niveles de ruido elevados' },
+    subtitle: { air_quality_healthy: 'La calidad del aire está dentro de límites saludables', co_danger: 'CO en {value} — niveles peligrosos detectados', co_danger_unknown: 'Niveles de CO peligrosos', co_warning: 'CO en {value} — abre todas las ventanas de inmediato', co_warning_unknown: 'Niveles de CO altos', co_elevated: 'CO en {value} — mejora la ventilación', co_elevated_unknown: 'Niveles de CO elevados', propane_danger: 'Propano en {value} — niveles explosivos, evacúa de inmediato', propane_danger_unknown: 'Niveles de propano peligrosos', propane_warning: 'Propano en {value} — posible fuga de gas, ventila ahora', propane_warning_unknown: 'Niveles de propano elevados', o2_danger: 'O₂ en {value} — niveles de oxígeno peligrosamente bajos', o2_danger_unknown: 'Niveles de oxígeno peligrosamente bajos', o2_warning: 'O₂ en {value} — mejora la ventilación', o2_warning_unknown: 'Niveles de oxígeno bajos', ventilate_no2: 'NO₂ en {value} - ventilación necesaria', ventilate_no2_unknown: 'Niveles de NO₂ elevados', ventilate_o3: 'O₃ en {value} - ventilación necesaria', ventilate_o3_unknown: 'Niveles de O₃ elevados', purifier_pm25: 'PM2.5 en {value} - filtra el aire', purifier_pm10: 'PM10 en {value} - filtra el aire', purifier_generic: 'Niveles elevados de partículas', consider_purifier_pm10: 'PM10 en {value}', open_window_co2: 'CO₂ en {value} - hace falta aire fresco', purifier_ventilate: 'CO₂: {co2}, PM2.5: {pm25}', ventilate_now_co2: 'CO₂ en {value} - puede afectar a la concentración', ventilate_formaldehyde: 'HCHO en {value} - ventilación necesaria', ventilate_formaldehyde_unknown: 'Niveles de formaldehído elevados', ventilate_vocs: 'tVOC en {value} - ventilación necesaria', ventilate_vocs_unknown: 'Niveles de COV elevados', too_dry: 'Humedad en {value} - plantéate usar un humidificador', too_humid: 'Humedad en {value} - ventila', too_humid_outdoor: 'Humedad en {value} - el aire exterior contiene más humedad, usa un deshumidificador', consider_ventilating_co2: 'CO₂ en {value}', consider_ventilating_pm25: 'PM2.5 en {value}', consider_ventilating_generic: 'Niveles ligeramente elevados', keep_closed_outdoor_pm25_poor: 'PM2.5 exterior en {value} - mala calidad del aire exterior', keep_closed_outdoor_pm25: 'PM2.5 exterior en {value} - peor que en interior', keep_closed_outdoor_co2: 'CO₂ exterior en {value} - peor que en interior', keep_closed_generic: 'La calidad del aire exterior es peor que en interior', reduce_noise: 'Ruido en {value} - la exposición prolongada puede dañar la audición', reduce_noise_unknown: 'Niveles de ruido elevados' },
     radon: { advisory_danger: 'Radón alto — se necesita mitigación', advisory_warning: 'Radón por encima del nivel de acción EPA', advisory_info: 'Radón — monitorear de cerca', short_term: 'Corto plazo', long_term: 'Largo plazo', subtitle_single: 'Radón en {value}', action_danger: 'contacta con un especialista certificado en mitigación de radón', action_warning: 'la EPA recomienda mitigar por encima de {threshold}', action_info: 'acercándose al nivel de acción' },
     metric: { humidity: 'Humedad', temperature: 'Temperatura', pressure: 'Presión', noise: 'Ruido' },
     editor: { co2_entity: 'Sensor de CO₂', pm25_entity: 'Sensor de PM2.5', humidity_entity: 'Sensor de humedad', temperature_entity: 'Sensor de temperatura', radon_entity: 'Sensor de radón', radon_longterm_entity: 'Sensor de radón (largo plazo)', co_entity: 'Sensor de CO (monóxido de carbono)', hcho_entity: 'Sensor de formaldehído (HCHO)', tvoc_entity: 'Sensor de tVOC', pm4_entity: 'Sensor de PM4', nox_entity: 'Sensor de NOx', pm1_entity: 'Sensor de PM1', pm10_entity: 'Sensor de PM10', pm03_entity: 'Sensor de PM0.3', pressure_entity: 'Sensor de presión atmosférica', noise_entity: 'Sensor de ruido (dB)', o2_entity: 'Sensor de oxígeno (O₂)', no2_entity: 'Sensor de dióxido de nitrógeno (NO₂)', o3_entity: 'Sensor de ozono (O₃)', c3h8_entity: 'Sensor de propano (C₃H₈)', outdoor_co2_entity: 'CO₂ exterior', outdoor_pm25_entity: 'PM2.5 exterior', outdoor_humidity_entity: 'Humedad exterior', outdoor_temperature_entity: 'Temperatura exterior', outdoor_co_entity: 'CO exterior', outdoor_hcho_entity: 'HCHO exterior', outdoor_tvoc_entity: 'tVOC exterior', outdoor_pm1_entity: 'PM1 exterior', outdoor_pm10_entity: 'PM10 exterior', outdoor_pm03_entity: 'PM0.3 exterior', outdoor_nox_entity: 'NOx exterior', outdoor_no2_entity: 'NO₂ exterior', outdoor_o3_entity: 'O₃ exterior', outdoor_pressure_entity: 'Presión exterior', air_quality_entity: 'Índice de calidad del aire (opcional)', temperature_unit: 'Unidad de temperatura', temperature_decimals: 'Mostrar temperatura con un decimal', radon_unit: 'Unidad de radón', tvoc_unit: 'Tipo de medición tVOC', nox_unit: 'Tipo de medición NOx', language: 'Idioma', recommendation_action: 'Acción de recomendación (botón)', compact_alerts: 'Indicadores de alerta al plegar', auto_expand: 'Expandir automáticamente si la calidad del aire empeora', section_additional: 'Sensores adicionales', section_outdoor: 'Sensores exteriores', section_advanced: 'Avanzado', show_min_max: 'Mostrar mín./máx. de cada métrica', y_scale: 'Escala del eje Y', show_status_banner: 'Mostrar banner de estado', order: 'Orden de sensores', display: 'Modo de visualización' },
@@ -306,7 +306,7 @@ const TRANSLATIONS = {
   fr: {
     status: { excellent: 'Excellent', good: 'Bon', moderate: 'Modéré', fair: 'Passable', poor: 'Mauvais', very_poor: 'Très mauvais', extremely_poor: 'Extrêmement mauvais', dangerous: 'Dangereux', safe: 'Sûr', low: 'Faible', high: 'Très élevé', elevated: 'Élevé', clean: 'Propre', too_dry: 'Trop sec', dry: 'Sec', comfortable: 'Confortable', humid: 'Humide', too_humid: 'Trop humide', cold: 'Froid', cool: 'Frais', warm: 'Chaud', hot: 'Très chaud', normal: 'Normale', enriched: 'Enrichi', slightly_low: 'Légèrement basse', slightly_high: 'Légèrement haute', quiet: 'Silencieux', loud: 'Bruyant', very_loud: 'Très bruyant', unavailable: 'Indisponible' },
     recommendation: { all_good: 'Tout va bien', ventilate_now: 'Ventiler maintenant', run_air_purifier: 'Utiliser le purificateur', consider_air_purifier: 'Envisager le purificateur', open_window: 'Ouvrir une fenêtre', air_purifier_ventilate: 'Purificateur + Ventiler', co_danger: 'Danger au CO — évacuer', co_warning: 'Alerte CO — ventiler maintenant', co_elevated: 'CO élevé — ventiler', consider_ventilating: 'Envisager de ventiler', keep_windows_closed: 'Garder les fenêtres fermées', too_dry: 'Trop sec', too_humid: 'Trop humide', ventilate_formaldehyde: 'Ventiler — Formaldéhyde', ventilate_vocs: 'Ventiler — COV élevés', propane_danger: 'Danger de fuite de gaz — évacuer', propane_warning: 'Alerte fuite de gaz — ventiler maintenant', o2_danger: "Danger d'oxygène bas — quitter la zone", o2_warning: 'Alerte oxygène bas — ventiler maintenant', ventilate_no2: 'Ventiler — NO₂ élevé', ventilate_o3: 'Ventiler — O₃ élevé', reduce_noise: 'Réduire le niveau sonore' },
-    subtitle: { air_quality_healthy: "La qualité de l'air est dans les limites saines", co_danger: 'CO à {value} — niveaux dangereux détectés', co_danger_unknown: 'Niveaux de CO dangereux', co_warning: 'CO à {value} — ouvrir toutes les fenêtres immédiatement', co_warning_unknown: 'Niveaux de CO élevés', co_elevated: 'CO à {value} — améliorer la ventilation', co_elevated_unknown: 'Niveaux de CO élevés', propane_danger: 'Propane à {value} — niveaux explosifs, évacuer immédiatement', propane_danger_unknown: 'Niveaux de propane dangereux', propane_warning: 'Propane à {value} — fuite de gaz possible, ventiler maintenant', propane_warning_unknown: 'Niveaux de propane élevés', o2_danger: "O₂ à {value} — niveaux d'oxygène dangereusement bas", o2_danger_unknown: "Niveaux d'oxygène dangereusement bas", o2_warning: 'O₂ à {value} — améliorer la ventilation', o2_warning_unknown: "Niveaux d'oxygène bas", ventilate_no2: 'NO₂ à {value} - ventilation nécessaire', ventilate_no2_unknown: 'Niveaux de NO₂ élevés', ventilate_o3: 'O₃ à {value} - ventilation nécessaire', ventilate_o3_unknown: 'Niveaux de O₃ élevés', purifier_pm25: "PM2.5 à {value} - filtrer l'air", purifier_pm10: "PM10 à {value} - filtrer l'air", purifier_generic: 'Niveaux de particules élevés', consider_purifier_pm10: 'PM10 à {value}', open_window_co2: 'CO₂ à {value} - air frais nécessaire', purifier_ventilate: 'CO₂: {co2}, PM2.5: {pm25}', ventilate_now_co2: 'CO₂ à {value} - peut affecter la concentration', ventilate_formaldehyde: 'HCHO à {value} - ventilation nécessaire', ventilate_formaldehyde_unknown: 'Niveaux de formaldéhyde élevés', ventilate_vocs: 'tVOC à {value} - ventilation nécessaire', ventilate_vocs_unknown: 'Niveaux de COV élevés', too_dry: 'Humidité à {value} - utiliser un humidificateur', too_humid: 'Humidité à {value} - ventiler', consider_ventilating_co2: 'CO₂ à {value}', consider_ventilating_pm25: 'PM2.5 à {value}', consider_ventilating_generic: 'Niveaux légèrement élevés', keep_closed_outdoor_pm25_poor: 'PM2.5 extérieur à {value} - mauvaise qualité extérieure', keep_closed_outdoor_pm25: "PM2.5 extérieur à {value} - pire qu'à l'intérieur", keep_closed_outdoor_co2: "CO₂ extérieur à {value} - pire qu'à l'intérieur", keep_closed_generic: "La qualité de l'air extérieur est pire qu'à l'intérieur", reduce_noise: "Bruit à {value} - une exposition prolongée peut nuire à l'audition", reduce_noise_unknown: 'Niveaux de bruit élevés' },
+    subtitle: { air_quality_healthy: "La qualité de l'air est dans les limites saines", co_danger: 'CO à {value} — niveaux dangereux détectés', co_danger_unknown: 'Niveaux de CO dangereux', co_warning: 'CO à {value} — ouvrir toutes les fenêtres immédiatement', co_warning_unknown: 'Niveaux de CO élevés', co_elevated: 'CO à {value} — améliorer la ventilation', co_elevated_unknown: 'Niveaux de CO élevés', propane_danger: 'Propane à {value} — niveaux explosifs, évacuer immédiatement', propane_danger_unknown: 'Niveaux de propane dangereux', propane_warning: 'Propane à {value} — fuite de gaz possible, ventiler maintenant', propane_warning_unknown: 'Niveaux de propane élevés', o2_danger: "O₂ à {value} — niveaux d'oxygène dangereusement bas", o2_danger_unknown: "Niveaux d'oxygène dangereusement bas", o2_warning: 'O₂ à {value} — améliorer la ventilation', o2_warning_unknown: "Niveaux d'oxygène bas", ventilate_no2: 'NO₂ à {value} - ventilation nécessaire', ventilate_no2_unknown: 'Niveaux de NO₂ élevés', ventilate_o3: 'O₃ à {value} - ventilation nécessaire', ventilate_o3_unknown: 'Niveaux de O₃ élevés', purifier_pm25: "PM2.5 à {value} - filtrer l'air", purifier_pm10: "PM10 à {value} - filtrer l'air", purifier_generic: 'Niveaux de particules élevés', consider_purifier_pm10: 'PM10 à {value}', open_window_co2: 'CO₂ à {value} - air frais nécessaire', purifier_ventilate: 'CO₂: {co2}, PM2.5: {pm25}', ventilate_now_co2: 'CO₂ à {value} - peut affecter la concentration', ventilate_formaldehyde: 'HCHO à {value} - ventilation nécessaire', ventilate_formaldehyde_unknown: 'Niveaux de formaldéhyde élevés', ventilate_vocs: 'tVOC à {value} - ventilation nécessaire', ventilate_vocs_unknown: 'Niveaux de COV élevés', too_dry: 'Humidité à {value} - utiliser un humidificateur', too_humid: 'Humidité à {value} - ventiler', too_humid_outdoor: "Humidité à {value} - l'air extérieur contient plus d'humidité, utiliser un déshumidificateur", consider_ventilating_co2: 'CO₂ à {value}', consider_ventilating_pm25: 'PM2.5 à {value}', consider_ventilating_generic: 'Niveaux légèrement élevés', keep_closed_outdoor_pm25_poor: 'PM2.5 extérieur à {value} - mauvaise qualité extérieure', keep_closed_outdoor_pm25: "PM2.5 extérieur à {value} - pire qu'à l'intérieur", keep_closed_outdoor_co2: "CO₂ extérieur à {value} - pire qu'à l'intérieur", keep_closed_generic: "La qualité de l'air extérieur est pire qu'à l'intérieur", reduce_noise: "Bruit à {value} - une exposition prolongée peut nuire à l'audition", reduce_noise_unknown: 'Niveaux de bruit élevés' },
     radon: { advisory_danger: 'Radon élevé — mitigation nécessaire', advisory_warning: "Radon au-dessus du niveau d'action EPA", advisory_info: 'Radon — surveiller de près', short_term: 'Court terme', long_term: 'Long terme', subtitle_single: 'Radon à {value}', action_danger: 'contactez un spécialiste certifié de la réduction du radon', action_warning: "l'EPA recommande d'agir au-delà de {threshold}", action_info: "proche du niveau d'action" },
     metric: { humidity: 'Humidité', temperature: 'Température', pressure: 'Pression', noise: 'Bruit' },
     editor: { co2_entity: 'Capteur CO₂', pm25_entity: 'Capteur PM2.5', humidity_entity: "Capteur d'humidité", temperature_entity: 'Capteur de température', radon_entity: 'Capteur de radon', radon_longterm_entity: 'Capteur de radon (long terme)', co_entity: 'Capteur CO (Monoxyde de carbone)', hcho_entity: 'Capteur Formaldéhyde (HCHO)', tvoc_entity: 'Capteur tVOC', pm4_entity: 'Capteur PM4', nox_entity: 'Capteur NOx', pm1_entity: 'Capteur PM1', pm10_entity: 'Capteur PM10', pm03_entity: 'Capteur PM0.3', pressure_entity: 'Capteur de pression atmosphérique', noise_entity: 'Capteur de bruit (dB)', o2_entity: 'Capteur oxygène (O₂)', no2_entity: "Capteur dioxyde d'azote (NO₂)", o3_entity: 'Capteur ozone (O₃)', c3h8_entity: 'Capteur propane (C₃H₈)', outdoor_co2_entity: 'CO₂ extérieur', outdoor_pm25_entity: 'PM2.5 extérieur', outdoor_humidity_entity: 'Humidité extérieure', outdoor_temperature_entity: 'Température extérieure', outdoor_co_entity: 'CO extérieur', outdoor_hcho_entity: 'HCHO extérieur', outdoor_tvoc_entity: 'tVOC extérieur', outdoor_pm1_entity: 'PM1 extérieur', outdoor_pm10_entity: 'PM10 extérieur', outdoor_pm03_entity: 'PM0.3 extérieur', outdoor_nox_entity: 'NOx extérieur', outdoor_no2_entity: 'NO₂ extérieur', outdoor_o3_entity: 'O₃ extérieur', outdoor_pressure_entity: 'Pression extérieure', air_quality_entity: "Indice de qualité de l'air (optionnel)", temperature_unit: 'Unité de température', temperature_decimals: 'Afficher la température avec une décimale', radon_unit: 'Unité de radon', tvoc_unit: 'Type de mesure tVOC', nox_unit: 'Type de mesure NOx', language: 'Langue', recommendation_action: 'Action de recommandation (bouton)', compact_alerts: 'Badges d\'alerte en mode replié', auto_expand: 'Déplier automatiquement si la qualité de l\'air se dégrade', section_additional: 'Capteurs supplémentaires', section_outdoor: 'Capteurs extérieurs', section_advanced: 'Avancé', show_min_max: 'Afficher min/max pour chaque mesure', y_scale: "Échelle de l'axe Y", show_status_banner: 'Afficher la bannière de statut', order: 'Ordre des capteurs', display: "Mode d'affichage" },
@@ -315,7 +315,7 @@ const TRANSLATIONS = {
   de: {
     status: { excellent: 'Ausgezeichnet', good: 'Gut', moderate: 'Mäßig', fair: 'Akzeptabel', poor: 'Schlecht', very_poor: 'Sehr schlecht', extremely_poor: 'Extrem schlecht', dangerous: 'Gefährlich', safe: 'Sicher', low: 'Niedrig', high: 'Hoch', elevated: 'Erhöht', clean: 'Sauber', too_dry: 'Zu trocken', dry: 'Trocken', comfortable: 'Angenehm', humid: 'Feucht', too_humid: 'Zu feucht', cold: 'Kalt', cool: 'Kühl', warm: 'Warm', hot: 'Heiß', normal: 'Normal', enriched: 'Angereichert', slightly_low: 'Leicht niedrig', slightly_high: 'Leicht hoch', quiet: 'Leise', loud: 'Laut', very_loud: 'Sehr laut', unavailable: 'Nicht verfügbar' },
     recommendation: { all_good: 'Alles gut', ventilate_now: 'Jetzt lüften', run_air_purifier: 'Luftreiniger einschalten', consider_air_purifier: 'Luftreiniger erwägen', open_window: 'Fenster öffnen', air_purifier_ventilate: 'Luftreiniger + Lüften', co_danger: 'CO-Gefahr — Bereich verlassen', co_warning: 'CO-Warnung — Sofort lüften', co_elevated: 'CO erhöht — Lüften', consider_ventilating: 'Lüften erwägen', keep_windows_closed: 'Fenster geschlossen halten', too_dry: 'Zu trocken', too_humid: 'Zu feucht', ventilate_formaldehyde: 'Lüften — Formaldehyd', ventilate_vocs: 'Lüften — VOC erhöht', propane_danger: 'Gasleck-Gefahr — Evakuieren', propane_warning: 'Gasleck-Warnung — Sofort lüften', o2_danger: 'Sauerstoffmangel-Gefahr — Bereich verlassen', o2_warning: 'Sauerstoffmangel-Warnung — Sofort lüften', ventilate_no2: 'Lüften — NO₂ erhöht', ventilate_o3: 'Lüften — O₃ erhöht', reduce_noise: 'Lärmpegel senken' },
-    subtitle: { air_quality_healthy: 'Luftqualität liegt innerhalb gesunder Grenzen', co_danger: 'CO bei {value} — gefährliche Werte erkannt', co_danger_unknown: 'Gefährliche CO-Werte', co_warning: 'CO bei {value} — alle Fenster sofort öffnen', co_warning_unknown: 'Hohe CO-Werte', co_elevated: 'CO bei {value} — Belüftung verbessern', co_elevated_unknown: 'CO-Werte erhöht', propane_danger: 'Propan bei {value} — explosive Werte, sofort evakuieren', propane_danger_unknown: 'Gefährliche Propanwerte', propane_warning: 'Propan bei {value} — mögliches Gasleck, sofort lüften', propane_warning_unknown: 'Erhöhte Propanwerte', o2_danger: 'O₂ bei {value} — gefährlich niedriger Sauerstoffgehalt', o2_danger_unknown: 'Gefährlich niedriger Sauerstoffgehalt', o2_warning: 'O₂ bei {value} — Belüftung verbessern', o2_warning_unknown: 'Niedriger Sauerstoffgehalt', ventilate_no2: 'NO₂ bei {value} - Lüftung erforderlich', ventilate_no2_unknown: 'NO₂-Werte erhöht', ventilate_o3: 'O₃ bei {value} - Lüftung erforderlich', ventilate_o3_unknown: 'O₃-Werte erhöht', purifier_pm25: 'PM2.5 bei {value} - Luft filtern', purifier_pm10: 'PM10 bei {value} - Luft filtern', purifier_generic: 'Partikelwerte erhöht', consider_purifier_pm10: 'PM10 bei {value}', open_window_co2: 'CO₂ bei {value} - Frischluft benötigt', purifier_ventilate: 'CO₂: {co2}, PM2.5: {pm25}', ventilate_now_co2: 'CO₂ bei {value} - kann Konzentration beeinträchtigen', ventilate_formaldehyde: 'HCHO bei {value} - Lüftung erforderlich', ventilate_formaldehyde_unknown: 'Formaldehydwerte erhöht', ventilate_vocs: 'tVOC bei {value} - Lüftung erforderlich', ventilate_vocs_unknown: 'VOC-Werte erhöht', too_dry: 'Luftfeuchtigkeit bei {value} - Luftbefeuchter empfohlen', too_humid: 'Luftfeuchtigkeit bei {value} - Lüften', consider_ventilating_co2: 'CO₂ bei {value}', consider_ventilating_pm25: 'PM2.5 bei {value}', consider_ventilating_generic: 'Leicht erhöhte Werte', keep_closed_outdoor_pm25_poor: 'Außen PM2.5 bei {value} - schlechte Außenluft', keep_closed_outdoor_pm25: 'Außen PM2.5 bei {value} - schlechter als innen', keep_closed_outdoor_co2: 'Außen CO₂ bei {value} - schlechter als innen', keep_closed_generic: 'Außenluft ist schlechter als Innenluft', reduce_noise: 'Lärm bei {value} - dauerhafte Belastung kann das Gehör schädigen', reduce_noise_unknown: 'Lärmpegel erhöht' },
+    subtitle: { air_quality_healthy: 'Luftqualität liegt innerhalb gesunder Grenzen', co_danger: 'CO bei {value} — gefährliche Werte erkannt', co_danger_unknown: 'Gefährliche CO-Werte', co_warning: 'CO bei {value} — alle Fenster sofort öffnen', co_warning_unknown: 'Hohe CO-Werte', co_elevated: 'CO bei {value} — Belüftung verbessern', co_elevated_unknown: 'CO-Werte erhöht', propane_danger: 'Propan bei {value} — explosive Werte, sofort evakuieren', propane_danger_unknown: 'Gefährliche Propanwerte', propane_warning: 'Propan bei {value} — mögliches Gasleck, sofort lüften', propane_warning_unknown: 'Erhöhte Propanwerte', o2_danger: 'O₂ bei {value} — gefährlich niedriger Sauerstoffgehalt', o2_danger_unknown: 'Gefährlich niedriger Sauerstoffgehalt', o2_warning: 'O₂ bei {value} — Belüftung verbessern', o2_warning_unknown: 'Niedriger Sauerstoffgehalt', ventilate_no2: 'NO₂ bei {value} - Lüftung erforderlich', ventilate_no2_unknown: 'NO₂-Werte erhöht', ventilate_o3: 'O₃ bei {value} - Lüftung erforderlich', ventilate_o3_unknown: 'O₃-Werte erhöht', purifier_pm25: 'PM2.5 bei {value} - Luft filtern', purifier_pm10: 'PM10 bei {value} - Luft filtern', purifier_generic: 'Partikelwerte erhöht', consider_purifier_pm10: 'PM10 bei {value}', open_window_co2: 'CO₂ bei {value} - Frischluft benötigt', purifier_ventilate: 'CO₂: {co2}, PM2.5: {pm25}', ventilate_now_co2: 'CO₂ bei {value} - kann Konzentration beeinträchtigen', ventilate_formaldehyde: 'HCHO bei {value} - Lüftung erforderlich', ventilate_formaldehyde_unknown: 'Formaldehydwerte erhöht', ventilate_vocs: 'tVOC bei {value} - Lüftung erforderlich', ventilate_vocs_unknown: 'VOC-Werte erhöht', too_dry: 'Luftfeuchtigkeit bei {value} - Luftbefeuchter empfohlen', too_humid: 'Luftfeuchtigkeit bei {value} - Lüften', too_humid_outdoor: 'Luftfeuchtigkeit bei {value} - Außenluft enthält mehr Feuchtigkeit, Luftentfeuchter empfohlen', consider_ventilating_co2: 'CO₂ bei {value}', consider_ventilating_pm25: 'PM2.5 bei {value}', consider_ventilating_generic: 'Leicht erhöhte Werte', keep_closed_outdoor_pm25_poor: 'Außen PM2.5 bei {value} - schlechte Außenluft', keep_closed_outdoor_pm25: 'Außen PM2.5 bei {value} - schlechter als innen', keep_closed_outdoor_co2: 'Außen CO₂ bei {value} - schlechter als innen', keep_closed_generic: 'Außenluft ist schlechter als Innenluft', reduce_noise: 'Lärm bei {value} - dauerhafte Belastung kann das Gehör schädigen', reduce_noise_unknown: 'Lärmpegel erhöht' },
     radon: { advisory_danger: 'Radon hoch — Minderung erforderlich', advisory_warning: 'Radon über EPA-Eingreifrichtwert', advisory_info: 'Radon — genau beobachten', short_term: 'Kurzfristig', long_term: 'Langfristig', subtitle_single: 'Radon bei {value}', action_danger: 'zertifizierte Radon-Fachkraft hinzuziehen', action_warning: 'EPA empfiehlt Minderung ab {threshold}', action_info: 'nähert sich dem Eingreifrichtwert' },
     metric: { humidity: 'Feuchtigkeit', temperature: 'Temperatur', pressure: 'Luftdruck', noise: 'Lärm' },
     editor: { co2_entity: 'CO₂-Sensor', pm25_entity: 'PM2.5-Sensor', humidity_entity: 'Feuchtigkeitssensor', temperature_entity: 'Temperatursensor', radon_entity: 'Radon-Sensor', radon_longterm_entity: 'Radon-Sensor (Langzeit)', co_entity: 'CO-Sensor (Kohlenmonoxid)', hcho_entity: 'Formaldehyd-Sensor (HCHO)', tvoc_entity: 'tVOC-Sensor', pm4_entity: 'PM4-Sensor', nox_entity: 'NOx-Sensor', pm1_entity: 'PM1-Sensor', pm10_entity: 'PM10-Sensor', pm03_entity: 'PM0.3-Sensor', pressure_entity: 'Luftdrucksensor', noise_entity: 'Lärmsensor (dB)', o2_entity: 'Sauerstoff-Sensor (O₂)', no2_entity: 'Stickstoffdioxid-Sensor (NO₂)', o3_entity: 'Ozon-Sensor (O₃)', c3h8_entity: 'Propan-Sensor (C₃H₈)', outdoor_co2_entity: 'Außen CO₂', outdoor_pm25_entity: 'Außen PM2.5', outdoor_humidity_entity: 'Außen Luftfeuchtigkeit', outdoor_temperature_entity: 'Außen Temperatur', outdoor_co_entity: 'Außen CO', outdoor_hcho_entity: 'Außen HCHO', outdoor_tvoc_entity: 'Außen tVOC', outdoor_pm1_entity: 'Außen PM1', outdoor_pm10_entity: 'Außen PM10', outdoor_pm03_entity: 'Außen PM0.3', outdoor_nox_entity: 'Außen NOx', outdoor_no2_entity: 'Außen NO₂', outdoor_o3_entity: 'Außen O₃', outdoor_pressure_entity: 'Außen Luftdruck', air_quality_entity: 'Luftqualitätsindex (optional)', temperature_unit: 'Temperatureinheit', temperature_decimals: 'Temperatur mit einer Dezimalstelle anzeigen', radon_unit: 'Radon-Einheit', tvoc_unit: 'tVOC-Messtyp', nox_unit: 'NOx-Messtyp', language: 'Sprache', recommendation_action: 'Empfehlungsaktion (Schaltfläche)', compact_alerts: 'Warnhinweise im eingeklappten Zustand', auto_expand: 'Automatisch ausklappen bei schlechter Luftqualität', section_additional: 'Weitere Sensoren', section_outdoor: 'Außensensoren', section_advanced: 'Erweitert', show_min_max: 'Min/Max je Messwert anzeigen', y_scale: 'Y-Achsen-Skalierung', show_status_banner: 'Statusbanner anzeigen', order: 'Sensor-Reihenfolge', display: 'Anzeigemodus' },
@@ -324,7 +324,7 @@ const TRANSLATIONS = {
   pt: {
     status: { excellent: 'Excelente', good: 'Bom', moderate: 'Moderado', fair: 'Regular', poor: 'Ruim', very_poor: 'Muito Ruim', extremely_poor: 'Extremamente Ruim', dangerous: 'Perigoso', safe: 'Seguro', low: 'Baixo', high: 'Alto', elevated: 'Elevado', clean: 'Limpo', too_dry: 'Muito Seco', dry: 'Seco', comfortable: 'Confortável', humid: 'Úmido', too_humid: 'Muito Úmido', cold: 'Frio', cool: 'Fresco', warm: 'Morno', hot: 'Quente', normal: 'Normal', enriched: 'Enriquecido', slightly_low: 'Levemente baixa', slightly_high: 'Levemente alta', quiet: 'Silencioso', loud: 'Barulhento', very_loud: 'Muito Barulhento', unavailable: 'Indisponível' },
     recommendation: { all_good: 'Tudo Bem', ventilate_now: 'Ventile Agora', run_air_purifier: 'Ligar o Purificador', consider_air_purifier: 'Considere um Purificador', open_window: 'Abra a Janela', air_purifier_ventilate: 'Purificador + Ventilação', co_danger: 'Perigo de CO — Saia do Ambiente', co_warning: 'Alerta de CO — Ventile Agora', co_elevated: 'CO Elevado — Ventile', consider_ventilating: 'Considere Ventilar', keep_windows_closed: 'Mantenha as Janelas Fechadas', too_dry: 'Muito Seco', too_humid: 'Muito Úmido', ventilate_formaldehyde: 'Ventile — Formaldeído', ventilate_vocs: 'Ventile — COVs Elevados', propane_danger: 'Perigo de Vazamento de Gás — Evacue', propane_warning: 'Alerta de Vazamento de Gás — Ventile Agora', o2_danger: 'Perigo de Oxigênio Baixo — Saia do Ambiente', o2_warning: 'Alerta de Oxigênio Baixo — Ventile Agora', ventilate_no2: 'Ventile — NO₂ Elevado', ventilate_o3: 'Ventile — O₃ Elevado', reduce_noise: 'Reduza o Nível de Ruído' },
-    subtitle: { air_quality_healthy: 'A qualidade do ar está dentro dos limites saudáveis', co_danger: 'CO em {value} — níveis perigosos detectados', co_danger_unknown: 'Níveis perigosos de CO', co_warning: 'CO em {value} — abra todas as janelas imediatamente', co_warning_unknown: 'Níveis altos de CO', co_elevated: 'CO em {value} — melhore a ventilação', co_elevated_unknown: 'Níveis de CO elevados', propane_danger: 'Propano em {value} — níveis explosivos, evacue imediatamente', propane_danger_unknown: 'Níveis perigosos de propano', propane_warning: 'Propano em {value} — possível vazamento de gás, ventile agora', propane_warning_unknown: 'Níveis de propano elevados', o2_danger: 'O₂ em {value} — níveis de oxigênio perigosamente baixos', o2_danger_unknown: 'Níveis de oxigênio perigosamente baixos', o2_warning: 'O₂ em {value} — melhore a ventilação', o2_warning_unknown: 'Níveis de oxigênio baixos', ventilate_no2: 'NO₂ em {value} - ventilação necessária', ventilate_no2_unknown: 'Níveis de NO₂ elevados', ventilate_o3: 'O₃ em {value} - ventilação necessária', ventilate_o3_unknown: 'Níveis de O₃ elevados', purifier_pm25: 'PM2.5 em {value} - filtre o ar', purifier_pm10: 'PM10 em {value} - filtre o ar', purifier_generic: 'Níveis de partículas elevados', consider_purifier_pm10: 'PM10 em {value}', open_window_co2: 'CO₂ em {value} - ar fresco necessário', purifier_ventilate: 'CO₂: {co2}, PM2.5: {pm25}', ventilate_now_co2: 'CO₂ em {value} - pode afetar a concentração', ventilate_formaldehyde: 'HCHO em {value} - ventilação necessária', ventilate_formaldehyde_unknown: 'Níveis de formaldeído elevados', ventilate_vocs: 'tVOC em {value} - ventilação necessária', ventilate_vocs_unknown: 'Níveis de COVs elevados', too_dry: 'Umidade em {value} - considere um umidificador', too_humid: 'Umidade em {value} - ventile', consider_ventilating_co2: 'CO₂ em {value}', consider_ventilating_pm25: 'PM2.5 em {value}', consider_ventilating_generic: 'Níveis levemente elevados', keep_closed_outdoor_pm25_poor: 'PM2.5 externo em {value} - ar externo de má qualidade', keep_closed_outdoor_pm25: 'PM2.5 externo em {value} - pior que o ar interno', keep_closed_outdoor_co2: 'CO₂ externo em {value} - pior que o ar interno', keep_closed_generic: 'A qualidade do ar externo é pior que o interno', reduce_noise: 'Ruído em {value} - exposição prolongada pode prejudicar a audição', reduce_noise_unknown: 'Níveis de ruído elevados' },
+    subtitle: { air_quality_healthy: 'A qualidade do ar está dentro dos limites saudáveis', co_danger: 'CO em {value} — níveis perigosos detectados', co_danger_unknown: 'Níveis perigosos de CO', co_warning: 'CO em {value} — abra todas as janelas imediatamente', co_warning_unknown: 'Níveis altos de CO', co_elevated: 'CO em {value} — melhore a ventilação', co_elevated_unknown: 'Níveis de CO elevados', propane_danger: 'Propano em {value} — níveis explosivos, evacue imediatamente', propane_danger_unknown: 'Níveis perigosos de propano', propane_warning: 'Propano em {value} — possível vazamento de gás, ventile agora', propane_warning_unknown: 'Níveis de propano elevados', o2_danger: 'O₂ em {value} — níveis de oxigênio perigosamente baixos', o2_danger_unknown: 'Níveis de oxigênio perigosamente baixos', o2_warning: 'O₂ em {value} — melhore a ventilação', o2_warning_unknown: 'Níveis de oxigênio baixos', ventilate_no2: 'NO₂ em {value} - ventilação necessária', ventilate_no2_unknown: 'Níveis de NO₂ elevados', ventilate_o3: 'O₃ em {value} - ventilação necessária', ventilate_o3_unknown: 'Níveis de O₃ elevados', purifier_pm25: 'PM2.5 em {value} - filtre o ar', purifier_pm10: 'PM10 em {value} - filtre o ar', purifier_generic: 'Níveis de partículas elevados', consider_purifier_pm10: 'PM10 em {value}', open_window_co2: 'CO₂ em {value} - ar fresco necessário', purifier_ventilate: 'CO₂: {co2}, PM2.5: {pm25}', ventilate_now_co2: 'CO₂ em {value} - pode afetar a concentração', ventilate_formaldehyde: 'HCHO em {value} - ventilação necessária', ventilate_formaldehyde_unknown: 'Níveis de formaldeído elevados', ventilate_vocs: 'tVOC em {value} - ventilação necessária', ventilate_vocs_unknown: 'Níveis de COVs elevados', too_dry: 'Umidade em {value} - considere um umidificador', too_humid: 'Umidade em {value} - ventile', too_humid_outdoor: 'Umidade em {value} - o ar externo contém mais umidade, use um desumidificador', consider_ventilating_co2: 'CO₂ em {value}', consider_ventilating_pm25: 'PM2.5 em {value}', consider_ventilating_generic: 'Níveis levemente elevados', keep_closed_outdoor_pm25_poor: 'PM2.5 externo em {value} - ar externo de má qualidade', keep_closed_outdoor_pm25: 'PM2.5 externo em {value} - pior que o ar interno', keep_closed_outdoor_co2: 'CO₂ externo em {value} - pior que o ar interno', keep_closed_generic: 'A qualidade do ar externo é pior que o interno', reduce_noise: 'Ruído em {value} - exposição prolongada pode prejudicar a audição', reduce_noise_unknown: 'Níveis de ruído elevados' },
     radon: { advisory_danger: 'Radônio Alto — Mitigação Necessária', advisory_warning: 'Radônio Acima do Nível de Ação da EPA', advisory_info: 'Radônio — Monitorar de Perto', short_term: 'Curto prazo', long_term: 'Longo prazo', subtitle_single: 'Radônio em {value}', action_danger: 'contate um especialista certificado em mitigação de radônio', action_warning: 'a EPA recomenda mitigação acima de {threshold}', action_info: 'aproximando-se do nível de ação' },
     metric: { humidity: 'Umidade', temperature: 'Temperatura', pressure: 'Pressão', noise: 'Ruído' },
     editor: { co2_entity: 'Sensor de CO₂', pm25_entity: 'Sensor de PM2.5', humidity_entity: 'Sensor de Umidade', temperature_entity: 'Sensor de Temperatura', radon_entity: 'Sensor de Radônio', radon_longterm_entity: 'Sensor de Radônio (Longo Prazo)', co_entity: 'Sensor de CO (Monóxido de Carbono)', hcho_entity: 'Sensor de Formaldeído (HCHO)', tvoc_entity: 'Sensor de tVOC', pm4_entity: 'Sensor de PM4', nox_entity: 'Sensor de NOx', pm1_entity: 'Sensor de PM1', pm10_entity: 'Sensor de PM10', pm03_entity: 'Sensor de PM0.3', pressure_entity: 'Sensor de Pressão Atmosférica', noise_entity: 'Sensor de Ruído (dB)', o2_entity: 'Sensor de Oxigênio (O₂)', no2_entity: 'Sensor de Dióxido de Nitrogênio (NO₂)', o3_entity: 'Sensor de Ozônio (O₃)', c3h8_entity: 'Sensor de Propano (C₃H₈)', outdoor_co2_entity: 'CO₂ Externo', outdoor_pm25_entity: 'PM2.5 Externo', outdoor_humidity_entity: 'Umidade Externa', outdoor_temperature_entity: 'Temperatura Externa', outdoor_co_entity: 'CO Externo', outdoor_hcho_entity: 'HCHO Externo', outdoor_tvoc_entity: 'tVOC Externo', outdoor_pm1_entity: 'PM1 Externo', outdoor_pm10_entity: 'PM10 Externo', outdoor_pm03_entity: 'PM0.3 Externo', outdoor_nox_entity: 'NOx Externo', outdoor_no2_entity: 'NO₂ Externo', outdoor_o3_entity: 'O₃ Externo', outdoor_pressure_entity: 'Pressão Externa', air_quality_entity: 'Índice de Qualidade do Ar (opcional)', temperature_unit: 'Unidade de Temperatura', temperature_decimals: 'Mostrar temperatura com uma casa decimal', radon_unit: 'Unidade de Radônio', tvoc_unit: 'Tipo de Medição de tVOC', nox_unit: 'Tipo de Medição de NOx', language: 'Idioma', recommendation_action: 'Ação da recomendação (botão)', compact_alerts: 'Indicadores de alerta quando recolhido', auto_expand: 'Expandir automaticamente se a qualidade do ar piorar', section_additional: 'Sensores Adicionais', section_outdoor: 'Sensores Externos', section_advanced: 'Avançado', show_min_max: 'Mostrar mín/máx de cada métrica', y_scale: 'Escala do eixo Y', show_status_banner: 'Mostrar banner de status', order: 'Ordem dos sensores', display: 'Modo de exibição' },
@@ -377,7 +377,7 @@ const TRANSLATIONS = {
       ventilate_vocs: 'tVOS op {value} - ventilatie nodig',
       ventilate_vocs_unknown: 'VOS-niveaus verhoogd',
       too_dry: 'Luchtvochtigheid op {value} - overweeg een luchtbevochtiger',
-      too_humid: 'Luchtvochtigheid op {value} - ventileer',
+      too_humid: 'Luchtvochtigheid op {value} - ventileer', too_humid_outdoor: 'Luchtvochtigheid op {value} - buitenlucht bevat meer vocht, gebruik een luchtontvochtiger',
       consider_ventilating_co2: 'CO₂ op {value}',
       consider_ventilating_pm25: 'PM2.5 op {value}',
       consider_ventilating_generic: 'Licht verhoogde niveaus',
@@ -386,13 +386,6 @@ const TRANSLATIONS = {
       keep_closed_outdoor_co2: 'Buiten CO₂ op {value} - slechter dan binnen',
       keep_closed_generic: 'De buitenluchtkwaliteit is slechter dan binnen',
       reduce_noise: 'Geluid op {value} - langdurige blootstelling kan het gehoor beschadigen', reduce_noise_unknown: 'Geluidsniveaus verhoogd'
-    },
-    radon: {
-      advisory_danger: 'Radon High - Mitigation Needed',
-      advisory_warning: 'Radon Above EPA Action Level',
-      advisory_info: 'Radon - Monitor Closely',
-      short_term: 'Short-term', long_term: 'Long-term',
-      subtitle_single: 'Radon at {value}', action_danger: 'contact a certified radon mitigator', action_warning: 'EPA recommends mitigation above {threshold}', action_info: 'approaching action level'
     },
     radon: {
       advisory_danger: 'Radon hoog - maatregelen nodig',
@@ -423,14 +416,14 @@ const TRANSLATIONS = {
       temperature_unit: 'Temperatuureenheid', temperature_decimals: 'Temperatuur met één decimaal tonen', radon_unit: 'Radoneenheid',
       tvoc_unit: 'tVOS-meettype', nox_unit: 'NOx-meettype', language: 'Taal',
       recommendation_action: 'Actie bij advies (knop)',
-      compact_alerts: 'Waarschuwings chips in ingeklapte staat',
+      compact_alerts: 'Waarschuwingschips in ingeklapte staat',
       auto_expand: 'Automatisch uitklappen bij verslechterende luchtkwaliteit',
       section_additional: 'Extra sensoren', section_outdoor: 'Buitensensoren',
       section_advanced: 'Geavanceerd',
-      show_min_max: 'Min/max tonen voor elke meting', y_scale: 'Grafiek Y-as schaal', show_status_banner: 'Statusbanner tonen', order: 'Volgorde van sensoren', display: 'Weergavemodus'
+      show_min_max: 'Min/max tonen voor elke meting', y_scale: 'Schaal Y-as grafiek', show_status_banner: 'Statusbanner tonen', order: 'Volgorde van sensoren', display: 'Weergavemodus'
     },
-    label: { outdoor: 'Buiten', out: 'Buiten', lt: 'LT', loading: 'Laden…' }
-  },  
+    label: { outdoor: 'Buiten', out: 'buiten', lt: 'LT', loading: 'Laden…' }
+  },
   hu: {
     status: {
       excellent: 'Kiváló', good: 'Jó', moderate: 'Mérsékelt', fair: 'Megfelelő',
@@ -471,7 +464,7 @@ const TRANSLATIONS = {
       ventilate_vocs: 'tVOC szint: {value} – szellőztetés szükséges',
       ventilate_vocs_unknown: 'Emelkedett VOC szint',
       too_dry: 'Páratartalom: {value} – fontolja meg párásító használatát',
-      too_humid: 'Páratartalom: {value} – szellőztessen',
+      too_humid: 'Páratartalom: {value} – szellőztessen', too_humid_outdoor: 'Páratartalom: {value} – a kinti levegő több nedvességet tartalmaz, használjon párátlanítót',
       consider_ventilating_co2: 'CO₂ szint: {value}',
       consider_ventilating_pm25: 'PM2.5 szint: {value}',
       consider_ventilating_generic: 'Enyhén emelkedett szintek',
@@ -563,7 +556,7 @@ const TRANSLATIONS = {
       ventilate_vocs: 'LZO {value} - Potrzebna wentylacja',
       ventilate_vocs_unknown: 'Podniesiony poziom LZO',
       too_dry: 'Wilgotność {value} - Rozważ nawilżanie',
-      too_humid: 'Wilgotność {value} - Wywietrz',
+      too_humid: 'Wilgotność {value} - Wywietrz', too_humid_outdoor: 'Wilgotność {value} - Powietrze na zewnątrz zawiera więcej wilgoci, użyj osuszacza',
       consider_ventilating_co2: 'CO₂ {value}',
       consider_ventilating_pm25: 'PM2.5 {value}',
       consider_ventilating_generic: 'Nieznacznie podwyższone poziomy',
@@ -664,7 +657,7 @@ const TRANSLATIONS = {
       ventilate_vocs: 'tVOC: {value} - нужна вентиляция',
       ventilate_vocs_unknown: 'Повышенный уровень VOCs',
       too_dry: 'Влажность: {value} - подумайте об увлажнителе',
-      too_humid: 'Влажность: {value} - проветрите',
+      too_humid: 'Влажность: {value} - проветрите', too_humid_outdoor: 'Влажность: {value} - в наружном воздухе больше влаги, используйте осушитель',
       consider_ventilating_co2: 'CO₂: {value}',
       consider_ventilating_pm25: 'PM2.5: {value}',
       consider_ventilating_generic: 'Показатели слегка повышены',
@@ -758,7 +751,7 @@ const TRANSLATIONS = {
       ventilate_vocs: 'tVOC је на {value} - потребно је проветравање',
       ventilate_vocs_unknown: 'Повишен ниво испарљивих органских једињења (VOC)',
       too_dry: 'Влажност је на {value} - размислите о овлаживачу',
-      too_humid: 'Влажност је на {value} - проветрите',
+      too_humid: 'Влажност је на {value} - проветрите', too_humid_outdoor: 'Влажност је на {value} - спољни ваздух садржи више влаге, користите одвлаживач',
       consider_ventilating_co2: 'CO₂ је на {value}',
       consider_ventilating_pm25: 'PM2.5 је на {value}',
       consider_ventilating_generic: 'Благо повишен ниво',
@@ -852,7 +845,7 @@ const TRANSLATIONS = {
       ventilate_vocs: 'tVOC je na {value} - potrebno je provetravanje',
       ventilate_vocs_unknown: 'Povišen nivo isparljivih organskih jedinjenja (VOC)',
       too_dry: 'Vlažnost je na {value} - razmislite o ovlaživaču',
-      too_humid: 'Vlažnost je na {value} - provetrite',
+      too_humid: 'Vlažnost je na {value} - provetrite', too_humid_outdoor: 'Vlažnost je na {value} - spoljni vazduh sadrži više vlage, koristite odvlaživač',
       consider_ventilating_co2: 'CO₂ je na {value}',
       consider_ventilating_pm25: 'PM2.5 je na {value}',
       consider_ventilating_generic: 'Blago povišen nivo',
@@ -946,7 +939,7 @@ const TRANSLATIONS = {
       ventilate_vocs: 'tVOC a {value} - serve ventilazione',
       ventilate_vocs_unknown: 'Livelli di COV elevati',
       too_dry: 'Umidità a {value} - valuta un umidificatore',
-      too_humid: 'Umidità a {value} - arieggia',
+      too_humid: 'Umidità a {value} - arieggia', too_humid_outdoor: "Umidità a {value} - l'aria esterna contiene più umidità, usa un deumidificatore",
       consider_ventilating_co2: 'CO₂ a {value}',
       consider_ventilating_pm25: 'PM2.5 a {value}',
       consider_ventilating_generic: 'Livelli leggermente elevati',
@@ -2066,20 +2059,52 @@ class AirQualityCard extends HTMLElement {
     return labels[metric] || this._t('metric', metric);
   }
 
+  // Which of a metric's five tiers (0–4) a reading falls in.
+  _tier(metric, value) {
+    return this._tieredValue(value, this._metricThresholds(metric), [0, 1, 2, 3, 4]);
+  }
+
   // Outdoor PM2.5/CO₂ against indoor, for the "keep windows closed" override.
   // With an indoor reading, outdoor is worse when it's higher. Without one
   // (unconfigured or unavailable) a plain `outdoor > indoor` comparison is
   // meaningless (#35), so outdoor counts as worse once it reaches the
-  // metric's elevated tier on its own.
-  _outdoorComparison() {
-    const T = (m) => this._metricThresholds(m);
-    const pm25 = this._metricValue('pm25');
-    const co2 = this._metricValue('co2');
-    const outdoorPm25 = this._metricValue('pm25', 'outdoor_pm25_entity');
-    const outdoorCo2 = this._metricValue('co2', 'outdoor_co2_entity');
-    const pm25Worse = outdoorPm25 !== null && (pm25 !== null ? outdoorPm25 > pm25 : outdoorPm25 >= T('pm25')[2]);
-    const co2Worse = outdoorCo2 !== null && (co2 !== null ? outdoorCo2 > co2 : outdoorCo2 >= T('co2')[2]);
-    return { outdoorPm25, outdoorCo2, pm25Worse, co2Worse };
+  // metric's elevated tier on its own. Returns the reading that argues most
+  // against opening a window (highest tier, PM2.5 on a tie), or null when
+  // neither is worse.
+  _worseOutdoor() {
+    let worst = null;
+    for (const metric of ['pm25', 'co2']) {
+      const indoor = this._metricValue(metric);
+      const value = this._metricValue(metric, `outdoor_${metric}_entity`);
+      if (value === null) continue;
+      const worse = indoor !== null ? value > indoor : value >= this._metricThresholds(metric)[2];
+      const tier = this._tier(metric, value);
+      if (worse && (!worst || tier > worst.tier)) worst = { metric, value, tier };
+    }
+    return worst;
+  }
+
+  // Water vapor pressure (hPa, Magnus formula) from a humidity/temperature
+  // sensor pair, or null without both readings. Relative humidity can't be
+  // compared across temperatures: 60% at 30 °C holds far more water than 70%
+  // at 21 °C. Vapor pressure, unlike g/m³, doesn't change when outdoor air
+  // warms up or cools down on its way in.
+  _vaporPressure(prefix = '') {
+    const humidity = this._metricValue('humidity', `${prefix}humidity_entity`);
+    const temperature = this._metricValue('temperature', `${prefix}temperature_entity`);
+    if (humidity === null || temperature === null) return null;
+    // Each sensor's own unit first: indoor and outdoor can differ.
+    const uom = this._hass?.states[this._config[`${prefix}temperature_entity`]]?.attributes?.unit_of_measurement;
+    const celsius = uom === '°C' || uom === '°F' ? uom === '°C' : this._isCelsius();
+    const t = celsius ? temperature : (temperature - 32) / 1.8;
+    return humidity / 100 * 6.112 * Math.exp(17.62 * t / (243.12 + t));
+  }
+
+  // True when airing the room would bring moisture in rather than out (#68).
+  _outdoorMoister() {
+    const indoor = this._vaporPressure();
+    const outdoor = this._vaporPressure('outdoor_');
+    return indoor !== null && outdoor !== null && outdoor >= indoor;
   }
 
   // Translation-key-based recommendation dispatcher. Used internally for icon
@@ -2144,11 +2169,19 @@ class AirQualityCard extends HTMLElement {
     else if (above(noise, 'noise', 3)) key = 'reduce_noise';
     else if (above(co2, 'co2', 1) || above(pm25, 'pm25', 1)) key = 'consider_ventilating';
 
-    // Ventilation advice flips when outdoor air is worse. CO/propane/O2 keys
-    // are intentionally absent — they're life-safety and returned above.
-    const ventilationKeys = ['ventilate_now', 'open_window', 'consider_ventilating', 'air_purifier_ventilate', 'ventilate_formaldehyde', 'ventilate_vocs', 'ventilate_no2', 'ventilate_o3'];
-    const { pm25Worse, co2Worse } = this._outdoorComparison();
-    if ((pm25Worse || co2Worse) && ventilationKeys.includes(key)) {
+    // Ventilation advice flips when outdoor air is worse, but only if it's at
+    // least as bad, tier for tier, as the problem ventilating would solve
+    // (#68): outdoor PM2.5 of 12 against 8 indoors is no reason to sit in
+    // 2000 ppm of CO₂, while wildfire smoke is. CO/propane/O2 keys are
+    // intentionally absent — they're life-safety and returned above.
+    const ventilationTier = {
+      ventilate_now: 4, ventilate_no2: 4, ventilate_o3: 4,
+      open_window: 3, air_purifier_ventilate: 3, consider_ventilating: 2,
+      ventilate_formaldehyde: hcho !== null && this._tier('hcho', hcho),
+      ventilate_vocs: tvoc !== null && this._tier(this._tvocMetric(), tvoc)
+    }[key];
+    const outdoor = this._worseOutdoor();
+    if (ventilationTier && outdoor && outdoor.tier >= ventilationTier) {
       if (above(pm25, 'pm25', 2)) return 'run_air_purifier';
       return 'keep_windows_closed';
     }
@@ -2920,8 +2953,11 @@ class AirQualityCard extends HTMLElement {
       case 'ventilate_now':
         if (co2 !== null) subtitle = this._ts('subtitle', 'ventilate_now_co2', { value: fmt('co2', co2) });
         break;
-      case 'too_dry': case 'too_humid':
-        if (humidity !== null) subtitle = this._ts('subtitle', recKey, { value: fmt('humidity', humidity) });
+      case 'too_dry':
+        if (humidity !== null) subtitle = this._ts('subtitle', 'too_dry', { value: fmt('humidity', humidity) });
+        break;
+      case 'too_humid':
+        if (humidity !== null) subtitle = this._ts('subtitle', this._outdoorMoister() ? 'too_humid_outdoor' : 'too_humid', { value: fmt('humidity', humidity) });
         break;
       case 'consider_ventilating':
         if (co2 !== null && co2 >= T('co2')[1]) subtitle = this._ts('subtitle', 'consider_ventilating_co2', { value: fmt('co2', co2) });
@@ -2929,13 +2965,12 @@ class AirQualityCard extends HTMLElement {
         else subtitle = this._t('subtitle', 'consider_ventilating_generic');
         break;
       case 'keep_windows_closed': {
-        // Name whichever outdoor reading actually triggered the override.
-        const { outdoorPm25, outdoorCo2, pm25Worse, co2Worse } = this._outdoorComparison();
-        const outPm = (key) => this._ts('subtitle', key, { value: this._formatWithUnit('pm25', outdoorPm25, 'outdoor_pm25_entity') });
-        if (pm25Worse && (outdoorPm25 >= T('pm25')[3] || pm25 === null)) subtitle = outPm('keep_closed_outdoor_pm25_poor');
-        else if (pm25Worse) subtitle = outPm('keep_closed_outdoor_pm25');
-        else if (co2Worse) subtitle = this._ts('subtitle', 'keep_closed_outdoor_co2', { value: this._formatWithUnit('co2', outdoorCo2, 'outdoor_co2_entity') });
-        else subtitle = this._t('subtitle', 'keep_closed_generic');
+        // Name the outdoor reading that triggered the override.
+        const outdoor = this._worseOutdoor();
+        if (!outdoor) { subtitle = this._t('subtitle', 'keep_closed_generic'); break; }
+        const value = this._formatWithUnit(outdoor.metric, outdoor.value, `outdoor_${outdoor.metric}_entity`);
+        const poorPm25 = outdoor.metric === 'pm25' && (outdoor.tier === 4 || pm25 === null);
+        subtitle = this._ts('subtitle', poorPm25 ? 'keep_closed_outdoor_pm25_poor' : `keep_closed_outdoor_${outdoor.metric}`, { value });
         break;
       }
     }

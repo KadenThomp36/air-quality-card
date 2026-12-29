@@ -1269,8 +1269,10 @@ assert(card._getRecommendation() === 'Ventilate — Formaldehyde', 'HCHO outrank
 // Suppressed/redirected by the existing outdoor CO2/PM2.5-worse override, same as HCHO/tVOC
 setStates({ no2: 250, co2: 1100 });
 card._config.outdoor_co2_entity = 'sensor.outdoor_co2';
+card._hass.states['sensor.outdoor_co2'] = { state: '1500' };
+assert(card._getRecommendation() === 'Keep Windows Closed', 'ventilate_no2 suppressed when outdoor CO2 is just as bad');
 card._hass.states['sensor.outdoor_co2'] = { state: '1200' };
-assert(card._getRecommendation() === 'Keep Windows Closed', 'ventilate_no2 suppressed when outdoor CO2 is worse');
+assert(card._getRecommendation() === 'Ventilate — NO₂ Elevated', 'but not by a milder outdoor CO2 reading (#68)');
 
 section('Outdoor NO2/O3 mirror');
 
@@ -1650,6 +1652,32 @@ enCard._config.language = 'it';
 assert(enCard._t('status', 'poor') === 'Scadente', 'it status label');
 assert(enCard._t('recommendation', 'open_window') === 'Apri la finestra', 'it recommendation label');
 enCard._config.language = 'auto';
+enCard._hass.locale.language = 'nl-BE';
+assert(enCard._resolveLanguage() === 'nl', 'nl-BE → nl');
+enCard._config.language = 'nl';
+assert(enCard._t('status', 'poor') === 'Slecht', 'nl status label');
+assert(enCard._t('radon', 'advisory_info') === 'Radon - goed in de gaten houden', 'nl radon advisory is Dutch');
+enCard._config.language = 'auto';
+
+section('Every locale is complete');
+{
+  // TRANSLATIONS isn't exported, so evaluate the table out of the source.
+  const src = require('fs').readFileSync(require.resolve('./air-quality-card.js'), 'utf8');
+  const start = src.indexOf('const TRANSLATIONS = {');
+  const packs = new Function(src.slice(start, src.indexOf('\n};', start) + 3) + ' return TRANSLATIONS;')();
+  const keysOf = (pack) => Object.entries(pack).flatMap(([group, entries]) => Object.keys(entries).map(k => `${group}.${k}`)).sort();
+  const placeholders = (text) => (text.match(/\{\w+\}/g) || []).sort().join();
+  const enKeys = keysOf(packs.en);
+  const editorLanguages = JSON.stringify(CardClass.getConfigForm());
+  for (const lang of Object.keys(packs)) {
+    const keys = keysOf(packs[lang]);
+    const diff = enKeys.filter(k => !keys.includes(k)).concat(keys.filter(k => !enKeys.includes(k)));
+    assert(diff.length === 0, `${lang}: same keys as en${diff.length ? ` (${diff.join(', ')})` : ''}`);
+    const wrong = enKeys.filter(k => { const [g, n] = k.split('.'); return placeholders(packs[lang][g]?.[n] ?? '') !== placeholders(packs.en[g][n]); });
+    assert(wrong.length === 0, `${lang}: same placeholders as en${wrong.length ? ` (${wrong.join(', ')})` : ''}`);
+    assert(editorLanguages.includes(`"value":"${lang}"`), `${lang}: offered in the editor's language list`);
+  }
+}
 
 section('Translation lookup');
 
@@ -1932,6 +1960,59 @@ section('No readings, no "All Good" banner (#70)');
   c._hass.states['sensor.pm10'].state = '12';
   c._updateRecommendation(c._getRecommendationKey());
   assert(els.recommendation.style.display !== 'none' && els['rec-title'].textContent === 'All Good', 'and comes back with the next reading');
+}
+
+section('Outdoor override weighs how bad each side is (#68)');
+{
+  // Reading key + subtitle through the real banner code.
+  const banner = (config, states, units = {}) => {
+    const c = makeCard(config, states);
+    for (const [id, unit] of Object.entries(units)) c._hass.states[id].attributes = { unit_of_measurement: unit };
+    const el = () => ({ style: {}, setAttribute() {}, textContent: '' });
+    const els = { 'rec-icon': el(), 'rec-title': el(), 'rec-subtitle': el(), recommendation: el() };
+    c.shadowRoot = { getElementById: (id) => els[id] || null };
+    const key = c._getRecommendationKey();
+    c._updateRecommendation(key);
+    return { key, subtitle: els['rec-subtitle'].textContent };
+  };
+  const air = { co2_entity: 'sensor.co2', pm25_entity: 'sensor.pm', outdoor_co2_entity: 'sensor.oco2', outdoor_pm25_entity: 'sensor.opm' };
+  const at = (co2, pm, oco2, opm) => banner(air, { 'sensor.co2': co2, 'sensor.pm': pm, 'sensor.oco2': oco2, 'sensor.opm': opm });
+
+  assert(at('2000', '8', '430', '12').key === 'ventilate_now', '2000 ppm CO₂ beats slightly worse outdoor PM2.5');
+  assert(at('2000', '8', '430', '34').key === 'ventilate_now', 'and outdoor PM2.5 that is elevated but not poor');
+  const smoke = at('2000', '8', '430', '180');
+  assert(smoke.key === 'keep_windows_closed' && smoke.subtitle.includes('180'), 'wildfire smoke outside still keeps the windows closed');
+  assert(at('2000', '40', '430', '180').key === 'run_air_purifier', 'and runs the purifier once it has leaked in');
+  const co2Out = at('2000', '8', '2100', '4');
+  assert(co2Out.key === 'keep_windows_closed' && co2Out.subtitle.includes('Outdoor CO₂'), 'higher outdoor CO₂ always cancels CO₂ ventilation');
+  assert(at('1200', '2', '430', '3').key === 'open_window', 'clean outdoor air is no reason to keep the window shut');
+  assert(at('1200', '8', '430', '30').key === 'keep_windows_closed', 'elevated CO₂ against elevated outdoor PM2.5 keeps it shut');
+  assert(at('850', '8', '430', '12').key === 'consider_ventilating' && at('850', '8', '430', '16').key === 'keep_windows_closed', 'mild CO₂ yields to moderate outdoor PM2.5 only');
+  const named = at('1600', '2', '1700', '3');
+  assert(named.subtitle.includes('1,700'), 'subtitle names the outdoor reading that decided it, not the harmless one');
+  const hcho = (opm) => banner({ hcho_entity: 'sensor.hcho', pm25_entity: 'sensor.pm', outdoor_pm25_entity: 'sensor.opm' }, { 'sensor.hcho': '150', 'sensor.pm': '8', 'sensor.opm': opm }).key;
+  assert(hcho('9') === 'ventilate_formaldehyde' && hcho('30') === 'keep_windows_closed', 'formaldehyde follows the same rule');
+  const custom = banner({ ...air, pm25_thresholds: [2, 4, 6, 10] }, { 'sensor.co2': '2000', 'sensor.pm': '1', 'sensor.oco2': '430', 'sensor.opm': '12' });
+  assert(custom.key === 'keep_windows_closed', "the user's own thresholds decide what counts as poor");
+
+  section('Humidity advice compares moisture with outdoors (#68)');
+  const rh = { humidity_entity: 'sensor.h', temperature_entity: 'sensor.t', outdoor_humidity_entity: 'sensor.oh', outdoor_temperature_entity: 'sensor.ot' };
+  const C = { 'sensor.t': '°C', 'sensor.ot': '°C' };
+  const damp = (h, t, oh, ot, units = C, config = rh) => {
+    const states = { 'sensor.h': h, 'sensor.t': t, 'sensor.oh': oh, 'sensor.ot': ot };
+    const r = banner(config, states, units);
+    assert(r.key === 'too_humid', `${h}% / ${oh}% → Too Humid`);
+    return /dehumidifier/.test(r.subtitle) ? 'dehumidify' : /ventilate/.test(r.subtitle) ? 'ventilate' : r.subtitle;
+  };
+  assert(damp('68', '21', '55', '30') === 'dehumidify', 'lower outdoor RH but more moisture (55% at 30 °C) → dehumidifier');
+  assert(damp('68', '21', '90', '5') === 'ventilate', 'higher outdoor RH but less moisture (90% at 5 °C) → ventilate');
+  assert(damp('68', '21', '55', '86', { 'sensor.t': '°C', 'sensor.ot': '°F' }) === 'dehumidify', 'indoor °C and outdoor °F are compared in the same unit');
+  assert(damp('68', '69.8', '90', '41', { 'sensor.t': '°F', 'sensor.ot': '°F' }) === 'ventilate', '°F on both sides');
+  assert(damp('68', '21', 'unavailable', '30') === 'ventilate', 'no outdoor reading → the advice as before');
+  assert(damp('68', '21', '55', '30', C, { humidity_entity: 'sensor.h', outdoor_humidity_entity: 'sensor.oh', outdoor_temperature_entity: 'sensor.ot' }) === 'ventilate', 'no indoor temperature → the advice as before');
+  const vp = makeCard(rh, { 'sensor.h': '100', 'sensor.t': '20', 'sensor.oh': '100', 'sensor.ot': '0' });
+  for (const id of ['sensor.t', 'sensor.ot']) vp._hass.states[id].attributes = { unit_of_measurement: '°C' };
+  assert(Math.abs(vp._vaporPressure() - 23.4) < 0.2 && Math.abs(vp._vaporPressure('outdoor_') - 6.11) < 0.01, 'saturation vapor pressure: 23.4 hPa at 20 °C, 6.11 hPa at 0 °C');
 }
 
 section('Life-safety beats air_quality_entity in the header');

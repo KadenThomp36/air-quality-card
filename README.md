@@ -38,7 +38,7 @@
       <img src="https://raw.githubusercontent.com/KadenThomp36/air-quality-card/main/images/feature-compact.png" alt="Compact and expandable cards with alert chips">
       <p><b>Compact &amp; expandable</b><br>A one-line summary for overview dashboards, with chips naming whatever is out of range. Tap to expand.</p>
       <img src="https://raw.githubusercontent.com/KadenThomp36/air-quality-card/main/images/feature-localized.png" alt="The card in German with 24-hour time and decimal commas">
-      <p><b>Your language and formats</b><br>Ten languages, and numbers, clock and time zone follow your Home Assistant profile.</p>
+      <p><b>Your language and formats</b><br>Eleven languages, and numbers, clock and time zone follow your Home Assistant profile.</p>
     </td>
     <td width="33%" valign="top">
       <img src="https://raw.githubusercontent.com/KadenThomp36/air-quality-card/main/images/feature-sensors.png" alt="O₂, NO₂, noise and pressure graphs">
@@ -155,7 +155,7 @@ At least one sensor is required; every other option is optional.
 | `compact_alerts` | `true` | In compact/collapsed view, show chips naming the sensors that are out of range |
 | `auto_expand` | `false` | With `display: expandable`, expand while any sensor is out of range and collapse after 5 minutes back to normal |
 | `order` | default order | Graph order, as a list of metric names ([details](#sensor-order)) |
-| `language` | `auto` | `auto` (Home Assistant's language), `en`, `es`, `fr`, `de`, `pt`, `hu`, `pl`, `ru`, `sr` (Cyrillic), `sr-Latn` (Latin) or `it` |
+| `language` | `auto` | `auto` (Home Assistant's language), `en`, `es`, `fr`, `de`, `nl`, `pt`, `hu`, `pl`, `ru`, `sr` (Cyrillic), `sr-Latn` (Latin) or `it` |
 
 ### Units
 
@@ -262,7 +262,10 @@ auto_expand: true
 
 Add any `outdoor_*_entity` to draw outdoor conditions as a **dashed line** on the matching graph. The current outdoor value appears next to the indoor reading, and hovering shows both.
 
-Outdoor PM2.5 and CO₂ also feed the advice: when outdoor air is worse than indoor, the card says "Keep Windows Closed" (or "Run Air Purifier") instead of "Open Window".
+Some outdoor sensors also feed the advice:
+
+- **PM2.5 and CO₂:** when outdoor air is worse than indoor, and at least as bad as the problem indoors, the card says "Keep Windows Closed" (or "Run Air Purifier") instead of "Open Window". So smoke outside keeps the windows closed, but slightly higher outdoor PM2.5 doesn't stop "Ventilate Now" at 2000 ppm CO₂.
+- **Humidity and temperature:** with both sensors set indoors and outdoors, "Too Humid" compares the actual moisture in the air. If outdoor air holds as much or more, it suggests a dehumidifier instead of ventilating.
 
 ### Outdoor-only mode
 
@@ -350,11 +353,11 @@ order:
 
 ### Language and formats
 
-The card speaks **English, Spanish, French, German, Portuguese, Hungarian, Polish, Russian, Serbian** (Cyrillic and Latin script) **and Italian**, following your Home Assistant language. Force one with `language: es` (or `en` / `fr` / `de` / `pt` / `hu` / `pl` / `ru` / `sr` / `sr-Latn` / `it`).
+The card speaks **English, Spanish, French, German, Dutch, Italian, Portuguese, Hungarian, Polish, Russian and Serbian** (Cyrillic and Latin script), following your Home Assistant language. Force one with `language: es` (or `en` / `fr` / `de` / `nl` / `it` / `pt` / `hu` / `pl` / `ru` / `sr` / `sr-Latn`).
 
 Formats follow your Home Assistant profile, like the rest of your dashboard: **Number format** (decimal comma, grouping), **Time format** (12 or 24 hours, independent of language) and **Time zone** ("Use server time zone").
 
-To add a language, open a PR that copies the `en:` block of `TRANSLATIONS` in `air-quality-card.js` under a new key (e.g. `it:`) and translates the values. Anything missing falls back to English.
+To add a language, open a PR that copies the `en:` block of `TRANSLATIONS` in `air-quality-card.js` under a new key (e.g. `sv:`) and translates the values. Anything missing falls back to English.
 
 ## How the recommendations work
 
@@ -364,7 +367,9 @@ The banner at the top gives one recommendation at a time, worked out from your r
 2. **Air quality.** CO₂, PM2.5, PM10, formaldehyde, NO₂, ozone and VOCs lead to "Ventilate Now", "Open Window", "Run Air Purifier" and similar.
 3. **Comfort.** Humidity ("Too Dry" / "Too Humid") and sustained noise.
 
-With outdoor PM2.5 or CO₂ sensors configured, ventilation advice turns into "Keep Windows Closed" (or "Run Air Purifier") whenever outdoor air is worse.
+With outdoor PM2.5 or CO₂ sensors configured, ventilation advice turns into "Keep Windows Closed" (or "Run Air Purifier") when outdoor air is worse than indoor and its tier is at least as bad as that of the reading that called for ventilation. For example, "Ventilate Now" for CO₂ above 1500 ppm only gives way to outdoor PM2.5 of 35 µg/m³ or more, or to outdoor CO₂ that is higher still.
+
+When none of the sensors behind the recommendation has a reading, the banner is hidden until one comes back.
 
 The **header status** is the worst tier among your air-quality sensors, with the life-safety sensors taking priority. A card with only comfort sensors (temperature, humidity, noise) shows their status instead.
 
