@@ -1644,6 +1644,12 @@ assert(enCard._t('status', 'good') === 'Добро', 'sr status label is Cyrilli
 enCard._config.language = 'ru';
 assert(enCard._t('recommendation', 'all_good') === 'Всё в порядке', 'ru recommendation label');
 enCard._config.language = 'auto';
+enCard._hass.locale.language = 'it-IT';
+assert(enCard._resolveLanguage() === 'it', 'it-IT → it');
+enCard._config.language = 'it';
+assert(enCard._t('status', 'poor') === 'Scadente', 'it status label');
+assert(enCard._t('recommendation', 'open_window') === 'Apri la finestra', 'it recommendation label');
+enCard._config.language = 'auto';
 
 section('Translation lookup');
 
