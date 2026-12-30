@@ -155,7 +155,7 @@ At least one sensor is required; every other option is optional.
 | `compact_alerts` | `true` | In compact/collapsed view, show chips naming the sensors that are out of range |
 | `auto_expand` | `false` | With `display: expandable`, expand while any sensor is out of range and collapse after 5 minutes back to normal |
 | `order` | default order | Graph order, as a list of metric names ([details](#sensor-order)) |
-| `language` | `auto` | `auto` (Home Assistant's language), `en`, `es`, `fr`, `de`, `nl`, `pt`, `hu`, `pl`, `ru`, `sr` (Cyrillic), `sr-Latn` (Latin) or `it` |
+| `language` | `auto` | `auto` (Home Assistant's language), `en`, `es`, `fr`, `de`, `nl`, `pt`, `hu`, `pl`, `ru`, `sr` (Cyrillic), `sr-Latn` (Latin), `it` or `sv` |
 
 ### Units
 
@@ -353,7 +353,7 @@ order:
 
 ### Language and formats
 
-The card speaks **English, Spanish, French, German, Dutch, Italian, Portuguese, Hungarian, Polish, Russian and Serbian** (Cyrillic and Latin script), following your Home Assistant language. Force one with `language: es` (or `en` / `fr` / `de` / `nl` / `it` / `pt` / `hu` / `pl` / `ru` / `sr` / `sr-Latn`).
+The card speaks **English, Spanish, French, German, Dutch, Italian, Portuguese, Hungarian, Polish, Russian, Serbian** (Cyrillic and Latin script) **and Swedish**, following your Home Assistant language. Force one with `language: es` (or `en` / `fr` / `de` / `nl` / `it` / `pt` / `hu` / `pl` / `ru` / `sr` / `sr-Latn` / `sv`).
 
 Formats follow your Home Assistant profile, like the rest of your dashboard: **Number format** (decimal comma, grouping), **Time format** (12 or 24 hours, independent of language) and **Time zone** ("Use server time zone").
 
